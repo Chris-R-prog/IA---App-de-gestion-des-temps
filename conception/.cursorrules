@@ -1,0 +1,86 @@
+## Stack technique
+
+Frontend :
+React + Vite + Tailwind
+
+Backend :
+Node.js + Express
+
+Base SQL :
+SQL via Xampp
+
+ORM :
+Drizzle ORM
+
+Auth :
+bcrypt + JWT
+
+## Conventions
+
+- Composants : PascalCase, 1 composant par fichier, max 150 lignes
+- Hooks : préfixe `use`, séparation logique/UI obligatoire
+- API routes : RESTful, validation Zod, gestion d’erreurs typées
+- Commits : Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`)
+
+## Sécurité
+
+- Toujours filtrer les données par `userId`
+- Ne jamais retourner `passwordHash` côté API
+- JWT sans données sensibles
+- bcrypt obligatoire pour les mots de passe
+
+## Base de données
+
+- Utiliser l'ORM pour toutes les requêtes
+
+## Tests
+
+- Jest + Testing Library
+- Couverture cible : 80% avant PR
+
+## Interdictions
+
+- Jamais de `console.log` en production
+- Pas de dépendances inutiles
+- Évite les bibliothèques complexes sauf si elles sont vraiment justifiées
+- Pas de surveillance intrusive
+- Pas de lecture de sites, messages, emails ou applications système
+
+## Conventions de code
+
+Privilégie :
+- des noms de fichiers explicites ;
+- des noms de variables clairs ;
+- des fonctions courtes ;
+- une séparation logique entre composants, données et utilitaires.
+
+Les composants doivent être placés dans :
+
+src/components/
+
+Les fonctions utilitaires doivent être placées dans :
+
+src/utils/
+
+Les données constantes doivent être placées dans :
+
+src/data/
+
+Exemple d'organisation recommandée :
+
+src/
+├── components/
+│   ├── Header.jsx
+│   ├── SessionForm.jsx
+│   ├── TimerControls.jsx
+│   ├── CategorySelector.jsx
+│   ├── TimeSummary.jsx
+│   └── ActivityChart.jsx
+├── data/
+│   └── categories.js
+├── utils/
+│   ├── formatTime.js
+│   └── storage.js
+├── App.jsx
+├── main.jsx
+└── index.css
